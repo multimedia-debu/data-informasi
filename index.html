@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Menjadi Informasi</title>
+<style>
+:root{--bg:#ffffff;--card:#fff;--tx:#3a0d1c;--mut:#7a4a5a;--pk:#ec4899;--pk2:#fbcfe8;--mr:#800030;--mr2:#5c0a24;--ok:#15803d;--no:#b91c1c;--bd:#f5c2d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--mr2);z-index:20}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:linear-gradient(90deg,var(--mr2),var(--mr));color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:15px}.stat{display:flex;gap:8px;font-size:13px;font-weight:700}.stat span{background:rgba(255,255,255,.18);padding:3px 10px;border-radius:99px}
+nav{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:2px}
+nav button{flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;padding:7px 13px;border-radius:99px;cursor:pointer;font:600 13px inherit;transition:.2s}
+nav button:hover{background:rgba(255,255,255,.28)}nav button.on{background:#fff;color:var(--mr)}
+main{max-width:920px;margin:0 auto;padding:18px 14px 60px}
+.pg{display:none;animation:in .45s ease}.pg.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fl{50%{transform:translateY(-9px)}}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.15;margin:.2em 0;color:var(--mr)}
+h2{color:var(--mr);margin:0 0 6px}
+.hero{display:grid;gap:18px;align-items:center;grid-template-columns:1fr;text-align:center;padding:18px 0}
+@media(min-width:760px){.hero{grid-template-columns:1.1fr 1fr;text-align:left}}
+.hero svg{width:100%;max-width:380px;margin:auto;animation:fl 4s ease-in-out infinite}
+.btn{border:0;background:linear-gradient(135deg,var(--pk),var(--mr));color:#fff;padding:12px 24px;border-radius:14px;font:700 16px inherit;cursor:pointer;box-shadow:0 6px 16px rgba(128,0,48,.3);transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}.btn.s{padding:8px 16px;font-size:14px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 14px rgba(236,72,153,.1)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:2px solid var(--pk);background:var(--card);color:var(--tx);padding:6px 13px;border-radius:99px;cursor:pointer;font:600 14px inherit}
+.chip.on{background:var(--pk);color:#fff}.chip.v::after{content:" ✓"}
+.ex{background:var(--pk2);border-left:5px solid var(--pk);padding:10px 14px;border-radius:10px;margin:10px 0}
+.flow{display:grid;gap:8px;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center}
+.flow .b{border-radius:14px;padding:12px 6px;background:var(--pk2);border:2px dashed var(--pk);font-weight:700;transition:.3s}
+.flow .b.act{background:var(--pk);color:#fff;border-style:solid;transform:scale(1.06)}
+.arrow{font-size:22px;color:var(--pk)}
+table{width:100%;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid var(--bd);text-align:left}
+input[type=number]{width:72px;padding:6px;border:2px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
+textarea{width:100%;min-height:90px;padding:10px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 14px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--pk);transform:translateX(4px)}.opt.ok{background:#dcfce7;border-color:var(--ok);color:#14532d}.opt.no{background:#fee2e2;border-color:var(--no);color:#7f1d1d}
+.fb{padding:9px 12px;border-radius:10px;margin-top:8px;font-weight:600;background:var(--pk2)}
+.bar{height:14px;background:var(--pk2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pk),var(--mr));transition:width .6s}
+.out{text-align:center;font-size:30px;font-weight:800;color:var(--mr)}.out small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.bdg{text-align:center;padding:12px;border-radius:14px;border:2px solid var(--bd);opacity:.4;filter:grayscale(1);transition:.4s}.bdg.on{opacity:1;filter:none;border-color:var(--pk);background:var(--pk2)}.bdg b{font-size:34px;display:block}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--mr);color:#fff;padding:11px 20px;border-radius:99px;font-weight:700;transition:.4s;z-index:30}.toast.on{transform:translate(-50%,0)}
+.ic{font-style:normal;color:transparent;text-shadow:0 0 0 #ec4899;display:inline-block}
+header .ic{text-shadow:0 0 0 #fbcfe8}nav button.on .ic{text-shadow:0 0 0 #ec4899}.btn .ic,.chip.on .ic,.flow .b.act .ic{text-shadow:0 0 0 #fff}
+</style></head><body>
+<header><div class="logo"><i class=ic>💾</i> Data Menjadi Informasi</div><div class="stat"><span id="sP"><i class=ic>⭐</i> 0</span><span id="sL"><i class=ic>🏆</i> Level 1</span></div><nav id="nav"></nav></header>
+<main>
+<section class="pg on" id="home"><div class="hero"><div><h1>Data Menjadi Informasi</h1><p style="font-size:18px;color:var(--mut)">Memahami proses pengolahan data menjadi informasi.</p><p>Mata Pelajaran Informatika SMK • Sistem Informasi</p><button class="btn" onclick="go('materi')">Ayo Belajar <i class=ic>➜</i></button></div>
+<svg viewBox="0 0 340 270" aria-label="Ilustrasi angka, huruf, database, dan grafik"><circle cx="170" cy="135" r="125" fill="#fdf2f8"/><rect x="95" y="40" width="170" height="115" rx="12" fill="#800030"/><rect x="104" y="49" width="152" height="95" rx="6" fill="#fff"/><g fill="#ec4899"><rect x="118" y="105" width="18" height="29"/><rect x="170" y="88" width="18" height="46"/></g><g fill="#800030"><rect x="144" y="90" width="18" height="44"/><rect x="196" y="70" width="18" height="64"/></g><polyline points="118,92 153,72 179,80 205,58 240,64" fill="none" stroke="#ec4899" stroke-width="3"/><rect x="170" y="155" width="20" height="16" fill="#5c0a24"/><rect x="135" y="171" width="90" height="10" rx="5" fill="#800030"/><g><ellipse cx="50" cy="205" rx="36" ry="11" fill="#f9a8d4"/><path d="M14 205v38a36 11 0 0 0 72 0v-38a36 11 0 0 1-72 0z" fill="#ec4899"/><path d="M14 224a36 11 0 0 0 72 0" fill="none" stroke="#fff" stroke-width="2"/></g><path d="M92 215q40 10 70-10" fill="none" stroke="#800030" stroke-width="3" stroke-dasharray="6 5"/><g font-family="monospace" font-weight="800"><text x="22" y="70" font-size="34" fill="#ec4899">01</text><text x="40" y="118" font-size="26" fill="#800030">7</text><text x="278" y="62" font-size="34" fill="#800030">A</text><text x="296" y="112" font-size="28" fill="#ec4899">Z</text><text x="270" y="190" font-size="34" fill="#ec4899">42</text><text x="240" y="250" font-size="26" fill="#800030">Σ</text></g><circle cx="288" cy="150" r="14" fill="none" stroke="#800030" stroke-width="5" stroke-dasharray="5 4"/><circle cx="288" cy="150" r="5" fill="#ec4899"/><circle cx="195" cy="232" r="20" fill="#800030"/><text x="195" y="241" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Georgia,serif">i</text></svg></div>
+<div class="grid"><div class="card"><i class=ic>📘</i> <b>6 Materi</b><br>Ringkas dan penuh contoh</div><div class="card"><i class=ic>🧪</i> <b>Simulasi</b><br>Olah data nilai siswa</div><div class="card"><i class=ic>📝</i> <b>Kuis & Game</b><br>Kumpulkan poin dan badge</div></div></section>
+
+<section class="pg" id="materi"><h2><i class=ic>📘</i> Menu Materi</h2><p>Pilih topik. Buka semua topik untuk mendapat badge!</p><div class="chips" id="mc"></div><div class="card" id="mb"></div></section>
+
+<section class="pg" id="simulasi"><h2><i class=ic>🧪</i> Simulasi Pengolahan Nilai</h2><p>Ubah nilai bila mau, lalu jalankan tiga tahap: Input → Process → Output.</p>
+<div class="flow"><div class="b" id="f1"><i class=ic>📥</i> INPUT</div><span class="arrow"><i class=ic>➜</i></span><div class="b" id="f2"><i class=ic>⚙️</i> PROCESS</div><span class="arrow"><i class=ic>➜</i></span><div class="b" id="f3"><i class=ic>📤</i> OUTPUT</div></div>
+<div class="card"><b>1. Input: Data Nilai (angka 0–100)</b><table id="tb"></table><button class="btn s" id="b1" onclick="simIn()"><i class=ic>📥</i> Masukkan Data</button></div>
+<div class="card"><b>2. Process: Langkah Pengolahan</b><div id="pr" style="min-height:70px;color:var(--mut)">Tekan tombol input dahulu.</div><button class="btn s" id="b2" onclick="simPr()" disabled><i class=ic>⚙️</i> Proses Data</button></div>
+<div class="card"><b>3. Output: Informasi</b><div class="grid" id="ou"></div></div></section>
+
+<section class="pg" id="kuis"><h2><i class=ic>📝</i> Kuis</h2><div class="card" id="qz"></div></section>
+
+
+<section class="pg" id="tantangan"><h2><i class=ic>🎮</i> Tantangan Gamifikasi</h2>
+<div class="card"><b>Level <span id="gL">1</span></b> • <span id="gP">0</span> poin<div class="bar" style="margin:8px 0"><i id="gB"></i></div><small>Progres belajar: <b id="gT">0%</b> (materi, simulasi, kuis, game, refleksi)</small></div>
+<h3><i class=ic>🏅</i> Badge</h3><div class="grid" id="bd"></div>
+<h3><i class=ic>🎮</i> Game: Tangkap Informasi!</h3><div class="card" style="text-align:center"><p>Geser keranjang dengan jari, mouse, atau tombol panah. Tangkap kotak pink <b>INFORMASI</b> (+10 poin). Hindari kotak maroon <b>DATA MENTAH</b> karena nyawa berkurang. Nyawa ada 3 dan kotak makin cepat!</p><canvas id="cv" width="340" height="420" style="width:100%;max-width:340px;touch-action:none;background:#fff5f8;border:2px solid var(--bd);border-radius:16px;display:block;margin:auto"></canvas><div class="chips" style="justify-content:center"><button class="btn s" onclick="gM(-45)">◀</button><button class="btn" id="gb" onclick="gStart()">▶ Main</button><button class="btn s" onclick="gM(45)">▶</button></div><div id="gr"></div></div></section>
+
+<section class="pg" id="refleksi"><h2><i class=ic>💭</i> Refleksi</h2><p>Tulis jawabanmu dengan kata-katamu sendiri.</p><div id="rf"></div><button class="btn" onclick="saveR()"><i class=ic>💾</i> Simpan Refleksi</button></section>
+</main><div class="toast" id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={pts:0,bd:{},dn:{},mv:{},ans:{},ref:["","",""]};
+try{Object.assign(S,JSON.parse(localStorage.getItem("pdi2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("pdi2",JSON.stringify(S))}catch(e){}};
+const BD=[["mat","📚","Penjelajah Materi"],["sim","🔬","Peneliti Data"],["kuis","🏆","Juara Kuis (≥80)"],["ref","💡","Si Reflektif"],["game","⚡","Pemburu Informasi (skor ≥100)"]];
+const P=[["home","🏠 Beranda"],["materi","📘 Materi"],["simulasi","🧪 Simulasi"],["kuis","📝 Kuis"],["tantangan","🎮 Tantangan"],["refleksi","💭 Refleksi"]];
+$("#nav").innerHTML=P.map(p=>`<button data-p="${p[0]}" onclick="go('${p[0]}')"><i class=ic>${p[1].split(" ")[0]}</i> ${p[1].split(" ").slice(1).join(" ")}</button>`).join("");
+function go(id){$$(".pg").forEach(e=>e.classList.toggle("on",e.id==id));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p==id));scrollTo({top:0,behavior:"smooth"});if(id=="tantangan")ui()}
+function toast(t){const e=$("#ts");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+function add(n){S.pts+=n;save();ui()}
+function done(k,pt){if(!S.dn[k]){S.dn[k]=1;if(pt)S.pts+=pt;save();ui()}}
+function badge(k,pt){if(!S.bd[k]){S.bd[k]=1;S.pts+=pt||0;toast("🏅 Badge baru: "+BD.find(b=>b[0]==k)[2]);save();ui()}}
+function ui(){const L=Math.floor(S.pts/50)+1,pr=Math.round(["mat","sim","kuis","game","ref"].filter(k=>S.dn[k]).length*20);
+$("#sP").textContent="⭐ "+S.pts;$("#sL").textContent="🏆 Level "+L;$("#gL").textContent=L;$("#gP").textContent=S.pts;$("#gT").textContent=pr+"%";$("#gB").style.width=pr+"%";
+$("#bd").innerHTML=BD.map(b=>`<div class="bdg ${S.bd[b[0]]?"on":""}"><b class=ic>${b[1]}</b>${b[2]}</div>`).join("")}
+/* MATERI */
+const M=[["Pengertian Data","🔢","<b>Data</b> adalah fakta atau angka mentah yang belum diolah dan belum punya makna jelas.<div class='ex'>Contoh: 80, 65, 90, “Andi”, “Rabu”, 12.500.</div>Data bisa berupa angka, teks, gambar, atau suara."],
+["Pengertian Informasi","💡","<b>Informasi</b> adalah data yang sudah diolah sehingga bermakna, bermanfaat, dan membantu mengambil keputusan.<div class='ex'>Contoh: “Rata-rata nilai kelas adalah 76, nilai tertinggi 90 milik Citra.”</div>"],
+["Perbedaan Data dan Informasi","⚖️","<table><tr><th>Aspek</th><th>Data</th><th>Informasi</th></tr><tr><td>Bentuk</td><td>Mentah</td><td>Sudah diolah</td></tr><tr><td>Makna</td><td>Belum jelas</td><td>Jelas dan berguna</td></tr><tr><td>Contoh</td><td>70, 80, 90</td><td>Rata-rata = 80</td></tr></table><div class='ex'>Ibarat bahan makanan (data) dan masakan jadi (informasi).</div>"],
+["Pengertian Sistem Informasi","🖥️","<b>Sistem informasi</b> adalah gabungan komponen yang bekerja bersama untuk mengumpulkan, mengolah, menyimpan, dan menyajikan informasi.<div class='ex'>Komponen: <i class=ic>💻</i> perangkat keras, <i class=ic>🧩</i> perangkat lunak, <i class=ic>🗄️</i> database, <i class=ic>👤</i> pengguna, <i class=ic>📋</i> prosedur.</div>"],
+["Proses Input–Process–Output","⚙️","<div class='flow'><div class='b'><i class=ic>📥</i> Input<br><small>Data masuk</small></div><span class='arrow'><i class=ic>➜</i></span><div class='b'><i class=ic>⚙️</i> Process<br><small>Diolah</small></div><span class='arrow'><i class=ic>➜</i></span><div class='b'><i class=ic>📤</i> Output<br><small>Informasi</small></div></div><div class='ex'>Contoh: nilai siswa (input) → dijumlah lalu dibagi (process) → rata-rata (output).</div>"],
+["Penerapan Sehari-hari","🌍","<ul><li><i class=ic>🛒</i> <b>Kasir minimarket:</b> kode barang → hitung → struk belanja.</li><li><i class=ic>🎓</i> <b>E-rapor:</b> nilai tugas & ujian → hitung → rapor siswa.</li><li><i class=ic>🗺️</i> <b>Peta online:</b> posisi GPS → analisis → rute tercepat.</li><li><i class=ic>🏦</i> <b>Mobile banking:</b> transaksi → catat → saldo terbaru.</li></ul>"]];
+let seen=S.mv||{};
+$("#mc").innerHTML=M.map((m,i)=>`<button class="chip" id="c${i}" onclick="mat(${i})"><i class=ic>${m[1]}</i> ${m[0]}</button>`).join("");
+function mat(i){$$(".chip").forEach((c,j)=>c.classList.toggle("on",i==j));$("#c"+i).classList.add("v");seen[i]=1;S.mv=seen;save();
+$("#mb").innerHTML=`<h2><i class=ic>${M[i][1]}</i> ${M[i][0]}</h2>${M[i][2]}<div style="margin-top:12px">${i<5?`<button class="btn s" onclick="mat(${i+1})">Lanjut ➜</button>`:""}</div>`;
+if(Object.keys(seen).length==6){done("mat",20);badge("mat",10)}}
+Object.keys(seen).forEach(i=>$("#c"+i).classList.add("v"));mat(0);
+/* SIMULASI */
+const N=[["Bayqah",80],["Alva",65],["Alin",90],["Kiyah",75],["Suhaila",70]];
+$("#tb").innerHTML=N.map((n,i)=>`<tr><td>👤 ${n[0]}</td><td><input type="number" min="0" max="100" value="${n[1]}" id="n${i}"></td></tr>`).join("");
+let D=[];const w=ms=>new Promise(r=>setTimeout(r,ms));
+function act(n){[1,2,3].forEach(i=>$("#f"+i).classList.toggle("act",i==n))}
+function simIn(){D=N.map((n,i)=>Math.min(100,Math.max(0,+$("#n"+i).value||0)));act(1);$("#pr").textContent="Data diterima: "+D.join(", ")+". Siap diproses!";$("#b2").disabled=false;$("#ou").innerHTML=""}
+async function simPr(){$("#b2").disabled=true;act(2);const s=D.reduce((a,b)=>a+b,0),av=s/D.length,mx=Math.max(...D),mn=Math.min(...D),h=$("#pr");h.innerHTML="";
+for(const t of [`➕ Jumlahkan semua nilai: ${D.join(" + ")} = <b>${s}</b>`,`➗ Bagi dengan banyak data: ${s} ÷ ${D.length} = <b>${av.toFixed(1)}</b>`,`🔝 Cari nilai terbesar = <b>${mx}</b>`,`🔻 Cari nilai terkecil = <b>${mn}</b>`]){await w(800);h.innerHTML+=`<div class="ex">${t}</div>`}
+await w(700);act(3);$("#ou").innerHTML=[["📊","Rata-rata",av.toFixed(1)],["🥇","Tertinggi",mx],["🥉","Terendah",mn]].map(o=>`<div class="card out"><i class=ic>${o[0]}</i> ${o[2]}<small>${o[1]}</small></div>`).join("");
+$("#b2").disabled=false;if(!S.dn.sim){done("sim",20);badge("sim",10)}}
+/* KUIS */
+const Q=[["Fakta atau angka mentah yang belum diolah disebut...",["Informasi","Data","Sistem","Laporan"],1,"Data adalah fakta mentah."],
+["Data yang sudah diolah dan bermakna disebut...",["Informasi","Input","Database","Memori"],0,"Hasil olahan data yang berguna adalah informasi."],
+["Manakah yang termasuk DATA?",["Rata-rata kelas 80","Nilai 75, 80, 90","Siswa terbaik: Citra","Grafik penjualan naik"],1,"Angka 75, 80, 90 masih mentah."],
+["Manakah yang termasuk INFORMASI?",["70","Budi","Nilai tertinggi kelas adalah 90","Kode 0012"],2,"Pernyataan nilai tertinggi sudah bermakna."],
+["Urutan proses pengolahan yang benar adalah...",["Output–Process–Input","Process–Input–Output","Input–Output–Process","Input–Process–Output"],3,"Data masuk (Input), diolah (Process), lalu hasilnya (Output)."],
+["Menghitung rata-rata nilai termasuk tahap...",["Input","Process","Output","Backup"],1,"Perhitungan adalah proses pengolahan."],
+["Struk belanja di kasir adalah contoh...",["Input","Data mentah","Output berupa informasi","Perangkat keras"],2,"Struk adalah hasil olahan transaksi."],
+["Berikut komponen sistem informasi, KECUALI...",["Perangkat lunak","Database","Pengguna","Cuaca hari ini"],3,"Cuaca bukan komponen sistem informasi."],
+["Mengapa data perlu diolah?",["Agar lebih banyak","Agar bermakna dan membantu keputusan","Agar file lebih besar","Agar tidak disimpan"],1,"Pengolahan membuat data berguna."],
+["Tempat menyimpan data terstruktur dalam sistem informasi adalah...",["Printer","Mouse","Database","Speaker"],2,"Database menyimpan data terstruktur."]];
+Q.splice(0,Q.length,...[0,1,4,5,8].map(i=>Q[i]));
+let qi=0,qs=0;
+function qr(){const q=Q[qi];$("#qz").innerHTML=`<small>Soal ${qi+1} dari 5 • Skor: ${qs}</small><div class="bar"><i style="width:${qi*20}%"></i></div><h3>${q[0]}</h3>`+q[1].map((o,i)=>`<button class="opt" onclick="qa(${i},this)">${"ABCD"[i]}. ${o}</button>`).join("")+`<div id="qf"></div>`}
+function qa(i,b){const q=Q[qi],ok=i==q[2];$$("#qz .opt").forEach((o,j)=>{o.disabled=true;if(j==q[2])o.classList.add("ok")});if(ok)qs++;else b.classList.add("no");
+$("#qf").innerHTML=`<div class="fb">${ok?"✅ Benar! ":"❌ Kurang tepat. "}${q[3]}</div><button class="btn s" style="margin-top:10px" onclick="qn()">${qi<4?"Soal berikutnya ➜":"Lihat skor 🎉"}</button>`}
+function qn(){qi++;qi<5?qr():qe()}
+function qe(){const sc=qs*20;$("#qz").innerHTML=`<div class="out">${sc>=80?"🏆":sc>=60?"👍":"💪"} ${sc}/100<small>Benar ${qs} dari 5 soal</small></div><p style="text-align:center">${sc>=80?"Hebat! Kamu menguasai materi.":sc>=60?"Cukup baik, pelajari lagi materi yang belum paham.":"Ayo ulangi materi lalu coba lagi!"}</p><div style="text-align:center"><button class="btn" onclick="qi=0;qs=0;qr()">🔄 Ulangi Kuis</button></div>`;
+if(!S.dn.kuis){done("kuis",qs*10)}if(sc>=80)badge("kuis",15)}
+qr();
+/* REFLEKSI */
+const RQ=["Apa yang kamu pahami tentang data dan informasi?","Mengapa data perlu diolah?","Apa manfaat informasi dalam kehidupan sehari-hari?"];
+$("#rf").innerHTML=RQ.map((q,i)=>`<div class="card"><b>${i+1}. ${q}</b><textarea id="r${i}" placeholder="Tulis jawabanmu di sini...">${S.ref[i]||""}</textarea></div>`).join("");
+function saveR(){S.ref=RQ.map((_,i)=>$("#r"+i).value);save();if(S.ref.every(t=>t.trim().length>5)){done("ref",20);badge("ref",10);toast("💾 Refleksi terkirim! Kembali ke beranda...");setTimeout(()=>go("home"),1400)}else toast("Isi ketiga jawaban dulu ya 😊")}
+/* GAME */
+const INF=["Rata-rata 80","Nilai tertinggi 90","Grafik naik","Total Rp50rb","Peringkat 1","Laporan"],RAW=["70","Budi","0012","85","Rabu","42"];
+let G=null;
+function gM(d){if(G&&G.on)G.x=Math.max(0,Math.min(260,G.x+d))}
+$("#cv").addEventListener("pointermove",e=>{if(!G||!G.on)return;const r=e.target.getBoundingClientRect();G.x=Math.max(0,Math.min(260,(e.clientX-r.left)*340/r.width-40))});
+addEventListener("keydown",e=>{if(e.key=="ArrowLeft")gM(-30);if(e.key=="ArrowRight")gM(30)});
+(()=>{const x=$("#cv").getContext("2d");x.fillStyle="#800030";x.font="bold 18px sans-serif";x.textAlign="center";x.fillText("Tekan Main untuk mulai",170,210)})();
+function gStart(){if(G&&G.on)return;G={x:130,it:[],s:0,l:3,t:0,on:1};$("#gb").disabled=true;$("#gr").innerHTML="";gl()}
+function gl(){if(!G.on)return;const c=$("#cv"),x=c.getContext("2d");G.t++;
+if(G.t%45==0){const f=Math.random()<.6;G.it.push({x:Math.random()*260,y:-26,v:1.6+G.s/120,f,t:(f?INF:RAW)[Math.floor(Math.random()*6)]})}
+x.clearRect(0,0,340,420);x.font="bold 11px sans-serif";x.textAlign="center";
+G.it=G.it.filter(o=>{o.y+=o.v;x.fillStyle=o.f?"#ec4899":"#800030";x.fillRect(o.x,o.y,80,26);x.fillStyle="#fff";x.fillText(o.t,o.x+40,o.y+17);
+if(o.y+26>=388&&o.y<=410&&o.x+80>G.x&&o.x<G.x+80){if(o.f){G.s+=10}else{G.l--}return false}return o.y<430});
+x.fillStyle="#5c0a24";x.fillRect(G.x,390,80,18);x.fillStyle="#f9a8d4";x.fillText("KERANJANG",G.x+40,403);
+x.fillStyle="#800030";x.font="bold 14px sans-serif";x.textAlign="left";x.fillText("Skor "+G.s+"   Nyawa "+"\u2665".repeat(Math.max(G.l,0)),8,20);
+if(G.l<=0)return gEnd();requestAnimationFrame(gl)}
+function gEnd(){G.on=0;$("#gb").disabled=false;$("#gb").textContent="🔄 Main Lagi";const sc=G.s;S.pts+=Math.floor(sc/5);save();done("game",20);if(sc>=100)badge("game",15);ui();
+$("#gr").innerHTML=`<div class="out">${sc>=100?"🏆":"🎮"} ${sc}<small>${sc>=100?"Hebat! Badge Pemburu Informasi didapat.":"Skor 100 atau lebih untuk mendapat badge."}</small></div>`}
+ui();go("home");
+</script></body></html>
